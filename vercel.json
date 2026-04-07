@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "name": "ai-legal-consultation-pthuduc",
+  "builds": [
+    {
+      "src": "frontend/index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/frontend/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "GOVERNMENT_UNIT": "UBND Phùòng Thù Ðùc",
+    "COMPLIANCE_STANDARD": "Nghê? dê?nh 30",
+    "FONT_FAMILY": "Times New Roman",
+    "VIETNAMESE_ENCODING": "UTF-8"
+  }
+}
