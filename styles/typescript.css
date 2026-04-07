@@ -1,0 +1,528 @@
+/* TypeScript CSS Styling for AI Legal Consultation System */
+/* Vietnamese Government Compliance - Times New Roman Font */
+
+/* Global Styles - Ngh? d?nh 30 Compliance */
+:root {
+  /* Government Branding Colors */
+  --gov-primary: #C41E3A; /* Government Red */
+  --gov-secondary: #1A237E; /* Government Blue */
+  --gov-accent: #FFC107; /* Government Gold */
+  --gov-dark: #212121; /* Dark Text */
+  --gov-light: #F5F5F5; /* Light Background */
+  
+  /* Typography - Times New Roman as per Ngh? d?nh 30 */
+  --font-primary: "Times New Roman", Times, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Typography */
+* {
+  font-family: var(--font-primary) !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-primary) !important;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gov-dark);
+  background-color: var(--gov-light);
+  margin: 0;
+  padding: 0;
+}
+
+/* Government Header */
+.gov-header {
+  background-color: var(--gov-primary);
+  color: white;
+  padding: var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--gov-secondary);
+}
+
+.gov-header h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gov-header .subtitle {
+  font-family: var(--font-primary) !important;
+  font-size: 18px;
+  margin: var(--spacing-sm) 0 0 0;
+  opacity: 0.9;
+}
+
+/* Legal Document Styles */
+.legal-document {
+  font-family: var(--font-primary) !important;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  padding: var(--spacing-lg);
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-document h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--gov-secondary);
+  margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.legal-document h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--gov-primary);
+  margin: var(--spacing-lg) 0 var(--spacing-sm) 0;
+}
+
+.legal-document .article {
+  font-family: var(--font-primary) !important;
+  margin: var(--spacing-md) 0;
+  padding-left: var(--spacing-lg);
+  text-indent: -1em;
+}
+
+.legal-document .clause {
+  font-family: var(--font-primary) !important;
+  margin: var(--spacing-sm) 0 var(--spacing-sm) var(--spacing-xl);
+  text-indent: -2em;
+}
+
+/* Chat Interface */
+.chat-container {
+  font-family: var(--font-primary) !important;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  height: 400px;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  background: #fafafa;
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-message {
+  font-family: var(--font-primary) !important;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.chat-message.user {
+  font-family: var(--font-primary) !important;
+  background: #e3f2fd;
+  margin-left: auto;
+  text-align: right;
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.chat-message.bot {
+  font-family: var(--font-primary) !important;
+  background: #f3e5f5;
+  margin-right: auto;
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.chat-message .sender {
+  font-family: var(--font-primary) !important;
+  font-weight: bold;
+  color: var(--gov-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.chat-message .content {
+  font-family: var(--font-primary) !important;
+  line-height: 1.5;
+}
+
+/* Input Area */
+.input-group {
+  font-family: var(--font-primary) !important;
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.input-group input {
+  font-family: var(--font-primary) !important;
+  flex: 1;
+  padding: var(--spacing-md);
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.input-group input:focus {
+  font-family: var(--font-primary) !important;
+  outline: none;
+  border-color: var(--gov-primary);
+  box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.2);
+}
+
+.input-group button {
+  font-family: var(--font-primary) !important;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--gov-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.input-group button:hover {
+  font-family: var(--font-primary) !important;
+  background: #A0172A;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Government Cards */
+.gov-card {
+  font-family: var(--font-primary) !important;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-md) 0;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.gov-card:hover {
+  font-family: var(--font-primary) !important;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.gov-card h3 {
+  font-family: var(--font-primary) !important;
+  color: var(--gov-secondary);
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.gov-card p {
+  font-family: var(--font-primary) !important;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--gov-dark);
+}
+
+/* Status Messages */
+.status-message {
+  font-family: var(--font-primary) !important;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  margin: var(--spacing-sm) 0;
+  text-align: center;
+  font-weight: bold;
+}
+
+.status-success {
+  font-family: var(--font-primary) !important;
+  background: #e8f5e8;
+  color: #2e7d32;
+  border: 1px solid #4caf50;
+}
+
+.status-warning {
+  font-family: var(--font-primary) !important;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.status-error {
+  font-family: var(--font-primary) !important;
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #dc3545;
+}
+
+/* Feature Grid */
+.feature-grid {
+  font-family: var(--font-primary) !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+}
+
+.feature-card {
+  font-family: var(--font-primary) !important;
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  font-family: var(--font-primary) !important;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.feature-card .icon {
+  font-family: var(--font-primary) !important;
+  font-size: 48px;
+  color: var(--gov-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.feature-card h3 {
+  font-family: var(--font-primary) !important;
+  color: var(--gov-secondary);
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.feature-card p {
+  font-family: var(--font-primary) !important;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--gov-dark);
+}
+
+/* Button Styles */
+.btn {
+  font-family: var(--font-primary) !important;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  font-family: var(--font-primary) !important;
+  background: var(--gov-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  font-family: var(--font-primary) !important;
+  background: #A0172A;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  font-family: var(--font-primary) !important;
+  background: var(--gov-secondary);
+  color: white;
+}
+
+.btn-secondary:hover {
+  font-family: var(--font-primary) !important;
+  background: #0d47a1;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Form Styles */
+.form-group {
+  font-family: var(--font-primary) !important;
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  font-family: var(--font-primary) !important;
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: bold;
+  color: var(--gov-secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: var(--font-primary) !important;
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  font-family: var(--font-primary) !important;
+  outline: none;
+  border-color: var(--gov-primary);
+  box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.2);
+}
+
+/* Loading Spinner */
+.loading {
+  font-family: var(--font-primary) !important;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--gov-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gov-header h1 {
+    font-size: 24px;
+  }
+  
+  .gov-header .subtitle {
+    font-size: 16px;
+  }
+  
+  .chat-container {
+    height: 300px;
+  }
+  
+  .chat-message {
+    max-width: 90%;
+  }
+  
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .input-group {
+    flex-direction: column;
+  }
+  
+  .input-group button {
+    width: 100%;
+  }
+}
+
+/* Print Styles - Ngh? d?nh 30 Compliance */
+@media print {
+  * {
+    font-family: var(--font-primary) !important;
+    color: black !important;
+    background: white !important;
+  }
+  
+  .gov-header {
+    background: white !important;
+    color: black !important;
+    border-bottom: 2px solid black;
+  }
+  
+  .chat-container,
+  .input-group,
+  .btn {
+    display: none !important;
+  }
+  
+  .legal-document {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  
+  .feature-card {
+    break-inside: avoid;
+    border: 1px solid black;
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+/* Vietnamese Character Support */
+.vietnamese-text {
+  font-family: var(--font-primary) !important;
+  unicode-bidi: embed;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Government Seal/Logo */
+.gov-seal {
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--gov-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md);
+  font-weight: bold;
+  color: var(--gov-primary);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Document Footer */
+.doc-footer {
+  font-family: var(--font-primary) !important;
+  margin-top: var(--spacing-xxl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid #ddd;
+  text-align: right;
+  font-style: italic;
+}
+
+.doc-footer .signature {
+  font-family: var(--font-primary) !important;
+  font-weight: bold;
+  font-style: normal;
+  margin-top: var(--spacing-lg);
+}
