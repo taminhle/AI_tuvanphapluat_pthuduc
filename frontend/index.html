@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI - Phùòng Thù Ðùc</title>
     <style>
+        /* Times New Roman compliance - Nghê? dê?nh 30 */
         * {
             font-family: "Times New Roman", Times, serif;
             margin: 0;
@@ -16,6 +16,7 @@
         body {
             background-color: #f5f5f5;
             color: #424242;
+            line-height: 1.6;
         }
         
         .header {
@@ -43,30 +44,52 @@
             color: #1A237E;
             margin-bottom: 15px;
             font-size: 20px;
+            text-align: center;
         }
         
         .chat-container {
             border: 1px solid #ddd;
             border-radius: 8px;
-            height: 300px;
+            height: 400px;
             overflow-y: auto;
             padding: 15px;
             background: #fafafa;
         }
         
-        .message {
+        .chat-message {
             margin-bottom: 15px;
             padding: 10px;
             border-radius: 8px;
+            max-width: 80%;
         }
         
-        .user-message {
+        .chat-message.user {
             background: #e3f2fd;
+            margin-left: auto;
             text-align: right;
+            border-bottom-right-radius: 4px;
         }
         
-        .bot-message {
+        .chat-message.bot {
             background: #f3e5f5;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .chat-message .sender {
+            font-weight: bold;
+            color: #1A237E;
+            margin-bottom: 5px;
+        }
+        
+        .chat-message .content {
+            line-height: 1.5;
+        }
+        
+        .chat-message .timestamp {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
         }
         
         .input-group {
@@ -91,143 +114,275 @@
             border-radius: 4px;
             cursor: pointer;
             font-size: 16px;
+            font-weight: bold;
         }
         
         .input-group button:hover {
             background: #A0172A;
         }
         
-        .status {
-            margin-top: 10px;
-            padding: 10px;
-            background: #e8f5e8;
-            border-radius: 4px;
-            text-align: center;
+        .input-group button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
         }
         
-        .features {
+        .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin-top: 20px;
         }
         
         .feature-card {
-            padding: 15px;
+            text-align: center;
+            padding: 20px;
+            background: white;
             border: 1px solid #ddd;
             border-radius: 8px;
-            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
         .feature-card h3 {
             color: #1A237E;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .icon {
+            font-size: 32px;
+            color: #C41E3A;
+        }
+        
+        .gov-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .gov-card h3 {
+            color: #1A237E;
             margin-bottom: 10px;
+        }
+        
+        .status-success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+        
+        .demo-badge {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
         }
     </style>
 </head>
 <body>
+    <div class="demo-badge">GitHub Pages Demo</div>
+    
     <div class="header">
         <h1>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI</h1>
         <p>Phùòng Thù Ðùc - Quân 9 - TP.HCM</p>
     </div>
-    
+
     <div class="container">
+        <!-- System Status -->
+        <div class="status-message">
+            Hê thô?ng sãn sàng - Demo Mode
+        </div>
+
+        <!-- Chat Section -->
         <div class="section">
             <h2>Chat Tâ Vâ?n Pháp Luâ?t</h2>
-            <div class="chat-container" id="chatContainer">
-                <div class="message bot-message">
-                    <strong>MC Pháp Lý:</strong> Xin chào! Tôi là MC pháp lý cùa hê thô?ng. Tôi có thê giúp gì cho quý dân?
+            <div id="chatContainer" class="chat-container">
+                <div class="chat-message bot">
+                    <div class="sender">MC Pháp Lý</div>
+                    <div class="content">Xin chào! Tôi là MC pháp lý cùa hê thô?ng. Tôi có thê giúp gì cho quý dân?</div>
+                    <div class="timestamp">18:58:00</div>
                 </div>
             </div>
             <div class="input-group">
-                <input type="text" id="questionInput" placeholder="Nhâp câu hôi pháp luâât..." />
-                <button onclick="askQuestion()">Gûi</button>
-            </div>
-            <div class="status" id="status">
-                Hê thô?ng sãn sàng - Demo Mode
+                <input 
+                    type="text" 
+                    id="questionInput" 
+                    placeholder="Nhâp câu hôi pháp luâât..." 
+                />
+                <button id="sendButton" onclick="askQuestion()">Gûi</button>
             </div>
         </div>
-        
+
+        <!-- Features Section -->
         <div class="section">
             <h2>Tính Nang Hê Thô?ng</h2>
-            <div class="features">
+            <div class="feature-grid">
                 <div class="feature-card">
-                    <h3>?? Xû lý Vân Bân</h3>
+                    <div class="icon">??</div>
+                    <h3>Xû lý Vân Bân</h3>
                     <p>Hô trû? các loai vân bân pháp luâ?t Tiê?ng Viê?t</p>
                 </div>
                 <div class="feature-card">
-                    <h3>?? Font Chuân</h3>
+                    <div class="icon">??</div>
+                    <h3>Font Chuân</h3>
                     <p>Times New Roman theo Nghê? dê?nh 30</p>
                 </div>
                 <div class="feature-card">
-                    <h3>?? MC Ao</h3>
+                    <div class="icon">??</div>
+                    <h3>MC Ao</h3>
                     <p>Tao video MC pha?n hôi câu hôi</p>
                 </div>
                 <div class="feature-card">
-                    <h3>?? Thông Tin</h3>
+                    <div class="icon">??</div>
+                    <h3>Thông Tin</h3>
                     <p>Truy xuât tû? các nguôn pháp luâ?t uy tín</p>
                 </div>
             </div>
         </div>
+
+        <!-- Documents Section -->
+        <div class="section">
+            <h2>Vân Bân Pháp Luâ?t</h2>
+            <div id="documentsContainer">
+                <div class="gov-card">
+                    <h3>Luât Xây Dûng</h3>
+                    <p>
+                        <strong>Loai:</strong> Luât<br />
+                        <strong>Có quan:</strong> Quôc Hôi<br />
+                        <strong>Ngày:</strong> 01/01/2026<br />
+                        <strong>Trang thái:</strong> 
+                        <span class="status-success">Dã xû lý</span>
+                    </p>
+                </div>
+                <div class="gov-card">
+                    <h3>Nghê Dênh Quy Hoach</h3>
+                    <p>
+                        <strong>Loai:</strong> Nghê dênh<br />
+                        <strong>Có quan:</strong> Chính Phù<br />
+                        <strong>Ngày:</strong> 15/02/2026<br />
+                        <strong>Trang thái:</strong> 
+                        <span class="status-success">Dã xû lý</span>
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
-    
+
+    <div class="footer">
+        <p>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI - Phiên ban 1.0.0</p>
+        <p>UBND Phùòng Thù Ðùc</p>
+    </div>
+
     <script>
-        async function askQuestion() {
+        // Simple JavaScript for demo functionality
+        let messages = [
+            {
+                id: '1',
+                type: 'bot',
+                content: 'Xin chào! Tôi là MC pháp lý cùa hê thô?ng. Tôi có thê giúp gì cho quý dân?',
+                timestamp: new Date().toLocaleTimeString('vi-VN')
+            }
+        ];
+        
+        function askQuestion() {
             const input = document.getElementById('questionInput');
             const question = input.value.trim();
             
             if (!question) return;
             
-            const chatContainer = document.getElementById('chatContainer');
-            const status = document.getElementById('status');
-            
             // Add user message
-            const userMsg = document.createElement('div');
-            userMsg.className = 'message user-message';
-            userMsg.innerHTML = `<strong>Quý Dân:</strong> ${question}`;
-            chatContainer.appendChild(userMsg);
+            const userMessage = {
+                id: Date.now().toString(),
+                type: 'user',
+                content: question,
+                timestamp: new Date().toLocaleTimeString('vi-VN')
+            };
             
-            // Update status
-            status.textContent = 'MC ang phan hôi...';
-            status.style.background = '#fff3cd';
+            messages.push(userMessage);
             
-            try {
-                const response = await fetch('/ask-question', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({question: question})
-                });
+            // Clear input
+            input.value = '';
+            
+            // Add bot response
+            setTimeout(() => {
+                const botMessage = {
+                    id: (Date.now() + 1).toString(),
+                    type: 'bot',
+                    content: getDemoResponse(question),
+                    timestamp: new Date().toLocaleTimeString('vi-VN')
+                };
                 
-                const data = await response.json();
-                
-                // Add bot response
-                const botMsg = document.createElement('div');
-                botMsg.className = 'message bot-message';
-                botMsg.innerHTML = `<strong>MC Pháp Lý:</strong> ${data.answer}`;
-                chatContainer.appendChild(botMsg);
-                
-                // Update status
-                status.textContent = 'Hê thô?ng sãn sàng';
-                status.style.background = '#e8f5e8';
-                
-                // Clear input
-                input.value = '';
-                
-                // Scroll to bottom
-                chatContainer.scrollTop = chatContainer.scrollHeight;
-                
-            } catch (error) {
-                status.textContent = 'Lôi kêt nôi - Demo Mode';
-                status.style.background = '#f8d7da';
-                
-                // Add error message
-                const errorMsg = document.createElement('div');
-                errorMsg.className = 'message bot-message';
-                errorMsg.innerHTML = `<strong>MC Pháp Lý:</strong> Xin lôi, có lôi kêt nôi. Trong demo mode, tôi có thê trâ lôi các câu hôi vê xây dûng, giây phép, quy hoach.';
-                chatContainer.appendChild(errorMsg);
+                messages.push(botMessage);
+                renderMessages();
+            }, 1000);
+            
+            renderMessages();
+        }
+        
+        function getDemoResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            if (lowerQuestion.includes('xây nhà') || lowerQuestion.includes('giây phép')) {
+                return 'Theo Luât Xây Dûng, dê xin phép xây nhà dân dâng Phùòng Thù Ðùc, bân càn: 1) Giây tû nhân dâng kèm theo sô? CCCD; 2) Giây tû dê?n quy hoach; 3) Thiêt kê xây dûng dã du?c thâu du?ng; 4) Giây phêu h.p pháp luâ?t. Bân có nôp hû sô? tûi UBND Phùòng Thù Ðùc.';
             }
+            
+            if (lowerQuestion.includes('quy hoach')) {
+                return 'Quy hoach xây dûng dâng Phùòng Thù Ðùc du?c quy dênh theo Quy hoach chung Quân 9 và quy dênh chi tiêt cùa TP.HCM. Bân có xem thông tin quy hoach tai UBND Phùòng Thù Ðùc hoac trên website cùa thành phô.';
+            }
+            
+            if (lowerQuestion.includes('hiêu lûc') || lowerQuestion.includes('giây phép')) {
+                return 'Giây phép xây dûng có hiêu lûc trong 12 tháng tû ngày câp. Nêu quá hân không thi công, bân cân gia hân giây phép và nôp lêi theo quy dênh.';
+            }
+            
+            return 'Xin lôi, tôi không tìm thây thông tin chi tiêt vê câu hôi cùa bân. Vui lòng cung câp thêm chi tiêt hoac liên hê vôi UBND Phùòng Thù Ðùc dê du?c hôi dâu chính xác.';
+        }
+        
+        function renderMessages() {
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML = '';
+            
+            messages.forEach(message => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${message.type}`;
+                messageDiv.innerHTML = `
+                    <div class="sender">${message.type === 'user' ? 'Quý Dân' : 'MC Pháp Lý'}</div>
+                    <div class="content">${message.content}</div>
+                    <div class="timestamp">${message.timestamp}</div>
+                `;
+                chatContainer.appendChild(messageDiv);
+            });
+            
+            // Scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
         }
         
         // Handle Enter key
@@ -236,6 +391,9 @@
                 askQuestion();
             }
         });
+        
+        // Initialize
+        renderMessages();
     </script>
 </body>
 </html>
