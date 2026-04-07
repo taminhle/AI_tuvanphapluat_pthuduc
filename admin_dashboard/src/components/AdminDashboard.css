@@ -1,0 +1,232 @@
+/* Admin Dashboard Styles - Government Branding */
+/* Vietnamese Font Rules - Ngh? d?nh 30 Compliance */
+.admin-dashboard {
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure proper Vietnamese character rendering in all elements */
+body, html, .ant-typography, .ant-text, .ant-title, .ant-table, .ant-card, .ant-form {
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.vietnamese-text {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 16px;
+  line-height: 1.5;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.vietnamese-legal-text {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: justify;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+/* Print styles for Vietnamese documents */
+@media print {
+  body, html, .admin-dashboard, .ant-typography, .ant-text, .ant-title, .ant-table, .ant-card, .ant-form {
+    font-family: "Times New Roman", Times, serif !important;
+    color: #000000 !important;
+  }
+}
+
+.dashboard-header {
+  padding: 24px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-main .ant-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+.dashboard-main .ant-card-head {
+  border-bottom: 2px solid #C41E3A;
+}
+
+/* Upload Area Styles */
+.ant-upload-drag {
+  border: 2px dashed #FFC107 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-upload-drag:hover {
+  border-color: #C41E3A !important;
+  background-color: rgba(196, 30, 58, 0.05) !important;
+}
+
+.ant-upload-drag.ant-upload-drag-hover {
+  border-color: #C41E3A !important;
+  background-color: rgba(196, 30, 58, 0.1) !important;
+}
+
+/* Button Styles */
+.ant-btn-primary {
+  background-color: #C41E3A !important;
+  border-color: #C41E3A !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 6px !important;
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-btn {
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: #A0172A !important;
+  border-color: #A0172A !important;
+}
+
+/* Table Styles */
+.ant-table-thead > tr > th {
+  background-color: #F5F5F5 !important;
+  color: #1A237E !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  border-bottom: 2px solid #C41E3A !important;
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-table-tbody > tr > td {
+  font-size: 16px !important;
+  padding: 16px !important;
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: #F8F9FA !important;
+}
+
+/* Form Styles */
+.ant-form-item-label > label {
+  font-weight: 500 !important;
+  color: #1A237E !important;
+  font-size: 16px !important;
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-input,
+.ant-input-password input {
+  font-size: 16px !important;
+  border-radius: 6px !important;
+  border: 1px solid #ddd !important;
+  padding: 12px !important;
+  font-family: "Times New Roman", Times, serif !important;
+  unicode-bidi: embed;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-input:focus,
+.ant-input-password input:focus {
+  border-color: #C41E3A !important;
+  box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.2) !important;
+}
+
+/* Progress Bar Styles */
+.ant-progress-bg {
+  background-color: #C41E3A !important;
+}
+
+.ant-progress-text {
+  color: #C41E3A !important;
+  font-weight: 500 !important;
+}
+
+/* Modal Styles */
+.ant-modal-header {
+  background-color: #C41E3A !important;
+  border-bottom: 2px solid #A0172A !important;
+}
+
+.ant-modal-title {
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.ant-modal-close {
+  color: white !important;
+}
+
+.ant-modal-close:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Upload List Styles */
+.ant-upload-list {
+  margin-top: 16px !important;
+}
+
+.ant-upload-list-item {
+  font-size: 16px !important;
+  padding: 12px !important;
+  border-radius: 6px !important;
+}
+
+.ant-upload-list-item:hover {
+  background-color: #F8F9FA !important;
+}
+
+/* Status Badge Styles */
+.status-active {
+  color: #52c41a !important;
+  font-weight: 500 !important;
+}
+
+.status-processing {
+  color: #FFC107 !important;
+  font-weight: 500 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 16px 20px;
+  }
+  
+  .dashboard-main {
+    padding: 16px !important;
+  }
+  
+  .ant-btn {
+    font-size: 14px !important;
+    height: 36px !important;
+  }
+  
+  .ant-table-thead > tr > th,
+  .ant-table-tbody > tr > td {
+    font-size: 14px !important;
+    padding: 12px 8px !important;
+  }
+}

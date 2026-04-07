@@ -1,0 +1,60 @@
+# Google Cloud Platform Deployment Guide
+# Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI - Phùòng Thù Ðùc
+
+runtime: python39
+entrypoint: simple_api_server
+
+env_variables:
+  PYTHON_VERSION: "3.9"
+
+# Automatic scaling
+automatic_scaling:
+  min_instances: 1
+  max_instances: 10
+  target_cpu_utilization: 0.75
+
+# Resources
+resources:
+  cpu: 1
+  memory_gb: 0.5
+  disk_size_gb: 10
+
+# Network
+network:
+  session_affinity: true
+
+# Health check
+health_check:
+  enable_health_check: True
+  check_interval_sec: 30
+  timeout_sec: 4
+  unhealthy_threshold: 2
+  healthy_threshold: 2
+
+# Handlers for static files
+handlers:
+  # Static files
+  - url: /static
+    static_dir: storage
+    secure: always
+  
+  # Frontend files
+  - url: /styles
+    static_dir: styles
+    secure: always
+    
+  - url: /frontend
+    static_dir: frontend
+    secure: always
+  
+  # Main API handler
+  - url: /.*
+    script: auto
+    secure: always
+
+# Environment variables for Vietnamese compliance
+env_variables:
+  FONT_FAMILY: "Times New Roman"
+  GOVERNMENT_UNIT: "UBND Phùòng Thù Ðùc"
+  COMPLIANCE_STANDARD: "Nghê? dê?nh 30"
+  VIETNAMESE_ENCODING: "UTF-8"

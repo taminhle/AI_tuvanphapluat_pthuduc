@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "name": "ai-legal-consultation-admin",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "http://localhost:8000/api/$1",
+      "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "http://localhost:8000/static/$1",
+      "methods": ["GET", "OPTIONS"]
+    },
+    {
+      "src": "/health",
+      "dest": "http://localhost:8000/health",
+      "methods": ["GET", "OPTIONS"]
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "REACT_APP_API_BASE_URL": "http://localhost:8000",
+    "REACT_APP_DID_API_URL": "https://api.d-id.com",
+    "REACT_APP_ENVIRONMENT": "production"
+  },
+  "build": {
+    "env": {
+      "REACT_APP_API_BASE_URL": "http://localhost:8000",
+      "REACT_APP_DID_API_URL": "https://api.d-id.com",
+      "REACT_APP_ENVIRONMENT": "production"
+    }
+  },
+  "functions": {
+    "backend/api/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, X-Requested-With"
+        },
+        {
+          "key": "Access-Control-Max-Age",
+          "value": "86400"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' http://localhost:8000 https://api.d-id.com; media-src 'self' http://localhost:8000; object-src 'none'; base-uri 'self'; form-action 'self';"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/documents",
+      "destination": "http://localhost:8000/api/documents"
+    },
+    {
+      "source": "/api/documents/(.*)",
+      "destination": "http://localhost:8000/api/documents/$1"
+    },
+    {
+      "source": "/api/upload-law-document",
+      "destination": "http://localhost:8000/api/upload-law-document"
+    },
+    {
+      "source": "/api/ask-question",
+      "destination": "http://localhost:8000/api/ask-question"
+    },
+    {
+      "source": "/api/avatars",
+      "destination": "http://localhost:8000/api/avatars"
+    },
+    {
+      "source": "/api/avatars/(.*)",
+      "destination": "http://localhost:8000/api/avatars/$1"
+    },
+    {
+      "source": "/api/config/(.*)",
+      "destination": "http://localhost:8000/api/config/$1"
+    }
+  ],
+  "regions": ["sin1"],
+  "framework": "create-react-app",
+  "outputDirectory": "build",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "devCommand": "npm start"
+}

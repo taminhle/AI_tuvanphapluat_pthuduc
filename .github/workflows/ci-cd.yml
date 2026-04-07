@@ -1,0 +1,340 @@
+name: AI Legal Consultation System CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+env:
+  NODE_VERSION: '18'
+  PYTHON_VERSION: '3.9'
+  FLUTTER_VERSION: '3.10.0'
+
+jobs:
+  # Validate PDF documents
+  validate-documents:
+    runs-on: ubuntu-latest
+    name: Validate Legal Documents
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: |
+        cd scripts
+        npm install
+        npm install pdf-parse
+        
+    - name: Validate PDF files
+      run: |
+        node scripts/validate.js backend_api/storage/pdf_laws/ || true
+        
+    - name: Upload validation reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: validation-reports
+        path: validation-reports/
+        retention-days: 30
+
+  # Backend API tests
+  backend-tests:
+    runs-on: ubuntu-latest
+    name: Backend API Tests
+    
+    services:
+      postgres:
+        image: postgres:13
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: legal_consultation_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+          
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+        cache: 'pip'
+        
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          python3-dev \
+          libpq-dev \
+          libffi-dev \
+          libssl-dev \
+          poppler-utils \
+          tesseract-ocr \
+          tesseract-ocr-vie
+          
+    - name: Install Python dependencies
+      run: |
+        cd backend_api
+        pip install -r requirements.txt
+        pip install pytest pytest-asyncio pytest-cov
+        
+    - name: Run linting
+      run: |
+        cd backend_api
+        flake8 --max-line-length=100 --ignore=E203,W503 .
+        black --check .
+        
+    - name: Run tests
+      run: |
+        cd backend_api
+        pytest tests/ -v --cov=. --cov-report=xml --cov-report=html
+        
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v3
+      with:
+        file: backend_api/coverage.xml
+        flags: backend
+        name: backend-coverage
+
+  # Frontend tests
+  frontend-tests:
+    runs-on: ubuntu-latest
+    name: Frontend Tests
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: admin_dashboard/package-lock.json
+        
+    - name: Install dependencies
+      run: |
+        cd admin_dashboard
+        npm ci
+        
+    - name: Run linting
+      run: |
+        cd admin_dashboard
+        npm run lint
+        npm run type-check
+        
+    - name: Run tests
+      run: |
+        cd admin_dashboard
+        npm run test -- --coverage --watchAll=false
+        
+    - name: Build application
+      run: |
+        cd admin_dashboard
+        npm run build
+        
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: admin-dashboard-build
+        path: admin_dashboard/build/
+
+  # Mobile app tests
+  mobile-tests:
+    runs-on: ubuntu-latest
+    name: Mobile App Tests
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ env.FLUTTER_VERSION }}
+        cache: true
+        
+    - name: Install dependencies
+      run: |
+        cd mobile_app_citizen
+        flutter pub get
+        
+    - name: Run linting
+      run: |
+        cd mobile_app_citizen
+        flutter analyze
+        
+    - name: Run tests
+      run: |
+        cd mobile_app_citizen
+        flutter test --coverage
+        
+    - name: Build APK
+      run: |
+        cd mobile_app_citizen
+        flutter build apk --release
+        
+    - name: Upload APK
+      uses: actions/upload-artifact@v3
+      with:
+        name: mobile-app-apk
+        path: mobile_app_citizen/build/app/outputs/flutter-apk/app-release.apk
+
+  # Security scanning
+  security-scan:
+    runs-on: ubuntu-latest
+    name: Security Scan
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+        
+    - name: Upload Trivy scan results
+      uses: github/codeql-action/upload-sarif@v2
+      if: always()
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+  # Integration tests
+  integration-tests:
+    runs-on: ubuntu-latest
+    name: Integration Tests
+    needs: [backend-tests, frontend-tests]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Docker Compose
+      run: |
+        sudo curl -L "https://github.com/docker/compose/releases/download/v2.20.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+        sudo chmod +x /usr/local/bin/docker-compose
+        
+    - name: Start services
+      run: |
+        docker-compose -f docker-compose.test.yml up -d
+        sleep 30
+        
+    - name: Run integration tests
+      run: |
+        cd tests/integration
+        npm install
+        npm run test
+        
+    - name: Stop services
+      run: |
+        docker-compose -f docker-compose.test.yml down
+
+  # Deploy to staging
+  deploy-staging:
+    runs-on: ubuntu-latest
+    name: Deploy to Staging
+    needs: [backend-tests, frontend-tests, mobile-tests]
+    if: github.ref == 'refs/heads/develop'
+    
+    environment:
+      name: staging
+      url: https://staging-legal-consultation.vercel.app
+      
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Download frontend build
+      uses: actions/download-artifact@v3
+      with:
+        name: admin-dashboard-build
+        path: admin_dashboard/build/
+        
+    - name: Deploy to Vercel
+      uses: amondnet/vercel-action@v20
+      with:
+        vercel-token: ${{ secrets.VERCEL_TOKEN }}
+        vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+        vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+        vercel-args: '--prod'
+        working-directory: admin_dashboard
+
+  # Deploy to production
+  deploy-production:
+    runs-on: ubuntu-latest
+    name: Deploy to Production
+    needs: [backend-tests, frontend-tests, mobile-tests, integration-tests]
+    if: github.event_name == 'release'
+    
+    environment:
+      name: production
+      url: https://legal-consultation.pthuduc.gov.vn
+      
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Download frontend build
+      uses: actions/download-artifact@v3
+      with:
+        name: admin-dashboard-build
+        path: admin_dashboard/build/
+        
+    - name: Deploy to Vercel
+      uses: amondnet/vercel-action@v20
+      with:
+        vercel-token: ${{ secrets.VERCEL_TOKEN }}
+        vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+        vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+        vercel-args: '--prod'
+        working-directory: admin_dashboard
+        
+    - name: Download mobile APK
+      uses: actions/download-artifact@v3
+      with:
+        name: mobile-app-apk
+        path: mobile_app_citizen/build/app/outputs/flutter-apk/
+        
+    - name: Create release assets
+      uses: softprops/action-gh-release@v1
+      with:
+        files: mobile_app_citizen/build/app/outputs/flutter-apk/app-release.apk
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Notify on failure
+  notify-failure:
+    runs-on: ubuntu-latest
+    name: Notify on Failure
+    needs: [backend-tests, frontend-tests, mobile-tests, security-scan]
+    if: failure()
+    
+    steps:
+    - name: Send notification
+      uses: 8398a7/action-slack@v3
+      with:
+        status: failure
+        channel: '#ci-cd'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        fields: repo,message,commit,author,action,eventName,ref,workflow

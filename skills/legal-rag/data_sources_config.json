@@ -1,0 +1,219 @@
+{
+  "data_sources": {
+    "central_government": {
+      "name": "Chính Phû? Viê?t Nam",
+      "base_url": "https://vanban.chinhphu.vn",
+      "description": "Công báo và các vân bân pháp quy Quôc gia",
+      "categories": {
+        "cong_bao": {
+          "name": "Công báo Quôc gia",
+          "url": "https://vanban.chinhphu.vn/page/van-ban-duong-day.asp",
+          "document_types": ["luat", "phap_lenh", "nghi_dinh"],
+          "update_frequency": "weekly",
+          "priority": "high"
+        },
+        "luat_phap_quy": {
+          "name": "Luâ?t và Pháp quy",
+          "url": "https://vanban.chinhphu.vn/page/vbp-don-vi-hanh-phap-chinh-phu-chu-tri-1.asp",
+          "document_types": ["luat", "phap_lenh"],
+          "update_frequency": "monthly",
+          "priority": "high"
+        },
+        "nghi_dinh": {
+          "name": "Nghê? dê?nh",
+          "url": "https://vanban.chinhphu.vn/page/vbp-don-vi-hanh-phap-chinh-phu-chu-tri-2.asp",
+          "document_types": ["nghi_dinh"],
+          "update_frequency": "weekly",
+          "priority": "medium"
+        }
+      }
+    },
+    
+    "national_assembly": {
+      "name": "Quân Hôi Nû?ô?c Chûa",
+      "base_url": "https://quochoi.vn",
+      "description": "Quân Hôi Nû?ô?c Chûa Nghia Xã Hôi Chu Nghia Viê?t Nam",
+      "categories": {
+        "luat": {
+          "name": "Luâ?t do Quân Hôi ban hành",
+          "url": "https://quochoi.vn/vanban-phapluat/Pages/luat.aspx",
+          "document_types": ["luat"],
+          "update_frequency": "as_needed",
+          "priority": "high"
+        },
+        "phap_lenh": {
+          "name": "Pháp lênh",
+          "url": "https://quochoi.vn/vanban-phapluat/Pages/phap-lenh.aspx",
+          "document_types": ["phap_lenh"],
+          "update_frequency": "monthly",
+          "priority": "medium"
+        },
+        "nghi_quyet": {
+          "name": "Nghê? quyêt",
+          "url": "https://quochoi.vn/vanban-phapluat/Pages/nghi-quyet.aspx",
+          "document_types": ["nghi_quyet"],
+          "update_frequency": "monthly",
+          "priority": "medium"
+        }
+      }
+    },
+    
+    "ministry_of_justice": {
+      "name": "Bô? Tû? Pháp",
+      "base_url": "https://moj.gov.vn",
+      "description": "Bô? Tû? Pháp - Hê thô?ng pháp luâât Viê?t Nam",
+      "categories": {
+        "van_ban_phap_quy": {
+          "name": "Vân bân pháp quy",
+          "url": "https://moj.gov.vn/vbpq",
+          "document_types": ["thong_tu", "quyet_dinh"],
+          "update_frequency": "weekly",
+          "priority": "high"
+        },
+        "thong_tu": {
+          "name": "Thông tu?",
+          "url": "https://moj.gov.vn/thongtu",
+          "document_types": ["thong_tu"],
+          "update_frequency": "weekly",
+          "priority": "medium"
+        }
+      }
+    },
+    
+    "hcmc_government": {
+      "name": "UBND Tha?nh phô? Hô? Chi Minh",
+      "base_url": "https://tphcm.gov.vn",
+      "description": "UBND Tha?nh phô? Hô? Chi Minh",
+      "categories": {
+        "van_ban": {
+          "name": "Vân bân UBND TP.HCM",
+          "url": "https://tphcm.gov.vn/wps/portal/vanban",
+          "document_types": ["quyet_dinh", "chi_thi"],
+          "update_frequency": "weekly",
+          "priority": "medium"
+        }
+      }
+    },
+    
+    "thu_duc_government": {
+      "name": "UBND Quân Thû Ðûc",
+      "base_url": "https://thuduc.hochiminhcity.gov.vn",
+      "description": "UBND Quân Thû Ðûc, Tha?nh phô? Hô? Chi Minh",
+      "categories": {
+        "van_ban": {
+          "name": "Vân bân UBND Quân Thû Ðûc",
+          "url": "https://thuduc.hochiminhcity.gov.vn/wps/portal/vanban",
+          "document_types": ["quyet_dinh", "chi_thi"],
+          "update_frequency": "weekly",
+          "priority": "high"
+        },
+        "quy_dinh": {
+          "name": "Quy dê?nh riêng",
+          "url": "https://thuduc.hochiminhcity.gov.vn/wps/portal/quy-dinh",
+          "document_types": ["quy_dinh"],
+          "update_frequency": "monthly",
+          "priority": "medium"
+        }
+      }
+    }
+  },
+  
+  "document_types": {
+    "luat": {
+      "name": "Luâ?t",
+      "authority": "Quân Hôi",
+      "hierarchy": 1,
+      "keywords": ["luâ?t", "luat"],
+      "pattern": r"luâ?t\s+(?:sô?\s*)?(\d+/\d{4})"
+    },
+    "phap_lenh": {
+      "name": "Pháp lênh",
+      "authority": "ûy ban thuong vu? quân hôi",
+      "hierarchy": 2,
+      "keywords": ["pháp lênh", "phap lenh"],
+      "pattern": r"pháp\s*lênh\s+(?:sô?\s*)?(\d+/\d{4})"
+    },
+    "nghi_dinh": {
+      "name": "Nghê? dê?nh",
+      "authority": "Chính Phû?",
+      "hierarchy": 3,
+      "keywords": ["nghê? dê?nh", "nghi dinh"],
+      "pattern": r"nghê?\s*dê?nh\s+(?:sô?\s*)?(\d+/\d{4})"
+    },
+    "thong_tu": {
+      "name": "Thông tu?",
+      "authority": "Bô? truong",
+      "hierarchy": 4,
+      "keywords": ["thông tu?", "thong tu"],
+      "pattern": r"thông\s*tu?\s+(?:sô?\s*)?(\d+/\d{4})"
+    },
+    "quyet_dinh": {
+      "name": "Quyêt dê?nh",
+      "authority": "UBND",
+      "hierarchy": 5,
+      "keywords": ["quyêt dê?nh", "quyet dinh"],
+      "pattern": r"quyêt\s*dê?nh\s+(?:sô?\s*)?(\d+/\d{4})"
+    },
+    "chi_thi": {
+      "name": "Chi thi",
+      "authority": "UBND",
+      "hierarchy": 6,
+      "keywords": ["chi thi", "chi thi"],
+      "pattern": r"chi\s*thi\s+(?:sô?\s*)?(\d+/\d{4})"
+    }
+  },
+  
+  "scraping_config": {
+    "request_delay": 2,
+    "timeout": 30,
+    "max_retries": 3,
+    "user_agent": "AI-Legal-Consultation-Bot/1.0",
+    "respect_robots_txt": true,
+    "rate_limit": {
+      "requests_per_minute": 30,
+      "concurrent_requests": 2
+    }
+  },
+  
+  "content_processing": {
+    "text_cleaning": {
+      "remove_html_tags": true,
+      "normalize_whitespace": true,
+      "fix_vietnamese_encoding": true,
+      "remove_navigation_elements": true
+    },
+    "chunking": {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "respect_sentence_boundaries": true
+    },
+    "validation": {
+      "minimum_content_length": 500,
+      "required_vietnamese_chars": true,
+      "check_legal_structure": true
+    }
+  },
+  
+  "storage_config": {
+    "output_directory": "storage/government_data",
+    "cache_duration_days": 7,
+    "backup_enabled": true,
+    "compression": true,
+    "file_formats": ["json", "txt", "csv"]
+  },
+  
+  "update_schedule": {
+    "central_government": "0 2 * * 1",  # Weekly on Monday at 2 AM
+    "national_assembly": "0 3 * * 1",   # Weekly on Monday at 3 AM
+    "ministry_of_justice": "0 4 * * 1", # Weekly on Monday at 4 AM
+    "hcmc_government": "0 5 * * 2",     # Weekly on Tuesday at 5 AM
+    "thu_duc_government": "0 6 * * 2"   # Weekly on Tuesday at 6 AM
+  },
+  
+  "quality_control": {
+    "duplicate_detection": true,
+    "content_validation": true,
+    "metadata_completeness": 90,
+    "minimum_relevance_score": 0.7
+  }
+}
