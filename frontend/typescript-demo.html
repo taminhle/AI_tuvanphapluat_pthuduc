@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI - Phùòng Thù Ðùc</title>
+    <link rel="stylesheet" href="../styles/typescript.css">
+</head>
+<body>
+    <div class="legal-consultation-app">
+        <header class="gov-header">
+            <h1>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI</h1>
+            <p class="subtitle">Phùòng Thù Ðùc - Quân 9 - TP.HCM</p>
+        </header>
+
+        <div class="container">
+            <!-- System Status -->
+            <div id="systemStatus" class="status-message status-success">
+                Hê thô?ng sãn sàng - Câp nhât: 18:44:00
+            </div>
+
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <h2>Chat Tâ Vâ?n Pháp Luâ?t</h2>
+                <div id="chatContainer" class="chat-container">
+                    <!-- Messages will be rendered here -->
+                </div>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="questionInput" 
+                        placeholder="Nhâp câu hôi pháp luâât..." 
+                    />
+                    <button id="sendButton" class="btn btn-primary">Gûi</button>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h2>Tính Nang Hê Thô?ng</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">??</div>
+                        <h3>Xû lý Vân Bân</h3>
+                        <p>Hô trû? các loai vân bân pháp luâ?t Tiê?ng Viê?t</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">??</div>
+                        <h3>Font Chuân</h3>
+                        <p>Times New Roman theo Nghê? dê?nh 30</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">??</div>
+                        <h3>MC Ao</h3>
+                        <p>Tao video MC pha?n hôi câu hôi</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">??</div>
+                        <h3>Thông Tin</h3>
+                        <p>Truy xuât tû? các nguôn pháp luâ?t uy tín</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section class="documents-section">
+                <h2>Vân Bân Pháp Luâ?t</h2>
+                <div id="documentsContainer" class="documents-grid">
+                    <!-- Documents will be rendered here -->
+                </div>
+            </section>
+        </div>
+
+        <footer class="gov-footer">
+            <div class="gov-seal">
+                UBND<br />Phùòng<br />Thù Ðùc
+            </div>
+            <div class="doc-footer">
+                <p>Hê Thô?ng Tâ Vâ?n Pháp Luâ?t AI - Phiên ban 1.0.0</p>
+                <p class="signature">UBND Phùòng Thù Ðùc</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Load the TypeScript app -->
+    <script src="typescript-app-fixed.tsx"></script>
+</body>
+</html>
